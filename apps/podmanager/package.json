@@ -1,6 +1,6 @@
 {
   "name": "podmanager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The lightweight, native, and modern web based interface for Podman environments",
   "license": "MIT",
   "homepage": "https://github.com/rgdlr/podmanager#readme",

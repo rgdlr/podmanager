@@ -1,99 +1,73 @@
 # Contributing to Podmanager 🤝
 
-Thank you for your interest in contributing to **Podmanager**! We welcome contributions of all kinds: bug fixes, performance improvements, documentation enhancements, and new features.
+Thank you for your interest in contributing to **Podmanager**!
 
-## 🛠️ Development Environment
+## 🛠️ Development Setup
 
 ### Prerequisites
-- **Node.js**: v24.0.0 or higher
-- **Podman**: v4.0.0 or higher (rootless or rootful)
+- **Node.js** v20.0.0 or higher
+- **Podman** v4.0.0 or higher (rootless or rootful)
 - **Git**
 
 ### Getting Started
 
-1. **Fork and clone the repository:**
-   ```bash
-   git clone https://github.com/rgdlr/podmanager.git
-   cd podmanager
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm start
-   ```
-   The application will be available at `http://localhost:3030`.
-
-4. **Run with custom options:**
-   ```bash
-   PORT=8080 HOST=127.0.0.1 npm start
-   ```
-
-## 🏗️ Monorepo & Workspaces Workflow
-
-Podmanager uses **npm workspaces** to manage packages cleanly:
-
-- **`@podmanager/ui`** (`apps/ui`): Pure HTML5/CSS/Vanilla JavaScript single-page application.
-  - Zero build step or bundling required.
-  - Changes to `apps/ui/public/` are served immediately on browser refresh.
-- **`@podmanager/api`** (`apps/api`): Express.js backend with modular routes and Podman CLI service.
-- **`@podmanager/landing`** (`apps/landing`): Product landing page.
-
-### Useful Workspace Commands
-
 ```bash
-# Start the application from root
+git clone https://github.com/rgdlr/podmanager.git
+cd podmanager
+npm install
 npm start
-
-# Run the complete test suite from root
-npm test
-
-# Run tests directly in the api workspace
-npm run test --workspace=@podmanager/api
 ```
 
-## 🧪 Testing Guidelines
+The app will be available at `http://localhost:3030` (override with `PORT` and `HOST` environment variables).
 
-Podmanager includes automated sanity and integration tests located under `apps/api/test/`:
+## 🏗️ Monorepo Structure
+
+Podmanager uses **npm workspaces** (`@podmanager/root`) with strict separation of responsibilities:
+
+| Workspace | Path | Role |
+| :--- | :--- | :--- |
+| **`@podmanager/api`** | `apps/api` | Pure REST/SSE Express backend & Podman CLI service (no UI coupling) |
+| **`@podmanager/ui`** | `apps/ui` | Zero-build HTML5/CSS/Vanilla JS single-page application |
+| **`podmanager`** | `apps/podmanager` | Publishable npm CLI (`npx podmanager`) composing API + UI |
+| **`@podmanager/desktop`** | `apps/desktop` | Electron desktop app (`AppImage` / `.deb` / `dmg` / `nsis`) composing API + UI |
+| **`@podmanager/landing`** | `apps/landing` | Standalone product landing page |
+
+### Workspace Commands
+
+```bash
+npm start                  # Start CLI (UI + API)
+npm run start:api          # Start pure API server only
+npm run start:desktop      # Start Electron desktop app
+npm run start:landing      # Start landing page preview
+npm run build:desktop      # Build desktop installers (AppImage / deb)
+npm run pack               # Test npm tarball for podmanager
+npm test                   # Run all API & lifecycle tests
+```
+
+## 🧪 Testing
+
+Automated tests live under `apps/api/test/`:
 
 - **`apps/api/test/api.test.js`**: Verifies all GET API endpoints.
-- **`apps/api/test/lifecycle.test.js`**: Verifies dynamic operations (pod creation & deletion, volume creation & deletion).
+- **`apps/api/test/lifecycle.test.js`**: Verifies pod and volume creation/deletion lifecycles.
 
-Always make sure all tests pass before submitting a pull request:
-```bash
-npm test
-```
+Always run `npm test` before opening a Pull Request. When adding endpoints or features, include corresponding tests for success and error cases.
 
-When adding new endpoints or features, please include corresponding automated tests covering both success and error cases.
+## 📐 Code Conventions
 
-## 📐 Code Style & Conventions
+- **SOLID & KISS:** Keep functions small, single-purpose, and decoupled across routes, middlewares, and services.
+- **Self-Explanatory Code (Zero Comments):** Write clear, descriptive symbol names in English so the code documents itself without comments.
+- **File Naming (`apps/api`):** Use singular suffixes (`*.route.js`, `*.middleware.js`, `*.service.js`).
+- **Zero Frontend Build Step:** Keep `apps/ui` in clean modern ES6+ vanilla JS without bundlers or frameworks.
+- **Security First:** Never use `child_process.exec` with string concatenation; always pass argument arrays to `execFile` or `spawn` in `podman.service.js`, and validate/sanitize all request inputs.
 
-- **Clean Code & Modularity**: Keep functions focused and well-named. Routes, middlewares, and services should remain decoupled.
-- **Zero Frontend Build Step**: We intentionally avoid bundling tools (Webpack, Vite, Rollup) and heavy UI frameworks to maintain instant developer startup and minimal user overhead. Write clean, modern ES6+ vanilla JavaScript.
-- **Security First**:
-  - Never use `child_process.exec` with string concatenation.
-  - Always use parameter arrays with `child_process.execFile` or `child_process.spawn` via `podman.service.js`.
-  - Validate and sanitize request query and body parameters.
-- **Responsive & Accessible Design**: UI components and dialogs must render seamlessly on mobile, tablet, and desktop viewports.
+## 📬 Pull Requests
 
-## 📬 Submitting a Pull Request (PR)
-
-1. Create a feature branch from `master` or `main`:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-2. Commit your changes with clear, descriptive commit messages.
-3. Verify that tests pass cleanly (`npm test`).
-4. Push your branch to your fork:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-5. Open a Pull Request on GitHub with a clear description of the problem solved and changes made.
+1. Branch from `main`: `git checkout -b feat/your-feature`
+2. Follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `refactor:`, `docs:`).
+3. Ensure `npm test` passes.
+4. Push your branch and open a Pull Request on GitHub.
 
 ## 📄 License
 
-By contributing to Podmanager, you agree that your contributions will be licensed under the project's [MIT License](LICENSE).
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
