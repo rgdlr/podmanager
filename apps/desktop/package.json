@@ -1,0 +1,60 @@
+{
+  "name": "@podmanager/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Podmanager Desktop Application (Electron)",
+  "main": "src/main.js",
+  "homepage": "https://github.com/rgdlr/podmanager",
+  "author": {
+    "name": "Podmanager",
+    "email": "noreply@github.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron --no-sandbox .",
+    "prebuild": "node scripts/prepare.js",
+    "build": "electron-builder",
+    "postbuild": "node scripts/clean.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "build": {
+    "appId": "io.podmanager.desktop",
+    "productName": "Podmanager",
+    "executableName": "podmanager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "api/**/*",
+      "ui/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "Podmanager <noreply@github.com>",
+      "artifactName": "podmanager-${version}-${arch}.${ext}",
+      "category": "Development"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

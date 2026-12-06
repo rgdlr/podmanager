@@ -31,6 +31,9 @@ function startServer({ port, host, app: customApp, onReady } = {}) {
       console.log('Server stopped.');
       process.exit(0);
     });
+    if (typeof server.closeAllConnections === 'function') {
+      server.closeAllConnections();
+    }
   };
 
   process.on('SIGINT', () => handleSignal('SIGINT'));

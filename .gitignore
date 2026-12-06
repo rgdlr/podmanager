@@ -32,3 +32,8 @@ apps/podmanager/public/
 apps/podmanager/README.md
 apps/podmanager/LICENSE
 *.tgz
+
+# Desktop build artifacts
+apps/desktop/api/
+apps/desktop/ui/
+apps/desktop/dist/

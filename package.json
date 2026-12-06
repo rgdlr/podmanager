@@ -9,7 +9,9 @@
   "scripts": {
     "start": "npm run start --workspace=podmanager",
     "start:api": "npm run start --workspace=@podmanager/api",
+    "start:desktop": "npm run start --workspace=@podmanager/desktop",
     "start:landing": "npm run start --workspace=@podmanager/landing",
+    "build:desktop": "npm run build --workspace=@podmanager/desktop",
     "pack": "npm pack --workspace=podmanager",
     "release:patch": "npm version patch --workspace=podmanager && npm publish --workspace=podmanager",
     "release:minor": "npm version minor --workspace=podmanager && npm publish --workspace=podmanager",
