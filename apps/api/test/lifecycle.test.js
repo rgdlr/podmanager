@@ -9,7 +9,7 @@ async function testLifecycle() {
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
-    // 1. Create a pod
+
     console.log('1. Creating test pod...');
     const podRes = await fetch(`${baseUrl}/api/pods`, {
       method: 'POST',
@@ -20,21 +20,18 @@ async function testLifecycle() {
     assert.strictEqual(podRes.status, 200, `Pod creation failed: ${JSON.stringify(podData)}`);
     console.log('Created pod ID:', podData.podId);
 
-    // 2. Inspect the created pod
     console.log('2. Inspecting created pod...');
     const inspectPodRes = await fetch(`${baseUrl}/api/pods/test-pod-lifecycle`);
     const inspectPodData = await inspectPodRes.json();
     assert.strictEqual(inspectPodRes.status, 200);
     assert.ok(inspectPodData.data, 'Pod inspect data must exist');
 
-    // 3. Remove the created pod
     console.log('3. Removing test pod...');
     const delPodRes = await fetch(`${baseUrl}/api/pods/test-pod-lifecycle?force=true`, { method: 'DELETE' });
     const delPodData = await delPodRes.json();
     assert.strictEqual(delPodRes.status, 200, `Pod removal failed: ${JSON.stringify(delPodData)}`);
     console.log('Test pod successfully deleted.');
 
-    // 4. Create a volume
     console.log('4. Creating test volume...');
     const volRes = await fetch(`${baseUrl}/api/volumes`, {
       method: 'POST',
@@ -44,7 +41,6 @@ async function testLifecycle() {
     const volData = await volRes.json();
     assert.strictEqual(volRes.status, 200, `Volume create failed: ${JSON.stringify(volData)}`);
 
-    // 5. Remove the volume
     console.log('5. Removing test volume...');
     const delVolRes = await fetch(`${baseUrl}/api/volumes/test-vol-lifecycle?force=true`, { method: 'DELETE' });
     const delVolData = await delVolRes.json();

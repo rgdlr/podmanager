@@ -4,9 +4,9 @@ const { execFileSync } = require('child_process');
 const { app, BrowserWindow, shell, dialog } = require('electron');
 const express = require('express');
 
-/**
- * Resolve API and UI directories for both packaged Electron builds and monorepo dev runs.
- */
+const LOOPBACK_HOST = '127.0.0.1';
+const EPHEMERAL_PORT = 0;
+
 function resolveRuntimePaths() {
   const bundledApiDir = path.resolve(__dirname, '../api');
   const isBundled = fs.existsSync(path.join(bundledApiDir, 'index.js'));
@@ -31,9 +31,6 @@ function isPodmanAvailable() {
   }
 }
 
-/**
- * Compose the static UI assets with the pure API application and SPA fallback.
- */
 function createHostApp() {
   const { createApp } = require(path.join(apiSrcDir, 'app'));
   const hostApp = express();
@@ -50,10 +47,7 @@ function createHostApp() {
   return hostApp;
 }
 
-/**
- * Create the main Electron window and delegate external links to the OS browser.
- */
-function createWindow(url) {
+function createWindow(appUrl) {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
@@ -69,18 +63,25 @@ function createWindow(url) {
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url: targetUrl }) => {
-    if (!targetUrl.startsWith(url)) {
+    const isExternalUrl = !targetUrl.startsWith(appUrl);
+    if (isExternalUrl) {
       shell.openExternal(targetUrl);
       return { action: 'deny' };
     }
     return { action: 'allow' };
   });
 
-  mainWindow.loadURL(url);
+  mainWindow.loadURL(appUrl);
 
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
+}
+
+function forceCloseActiveConnections(httpServer) {
+  if (typeof httpServer.closeAllConnections === 'function') {
+    httpServer.closeAllConnections();
+  }
 }
 
 app.whenReady().then(() => {
@@ -95,10 +96,9 @@ app.whenReady().then(() => {
 
   const { startServer } = require(path.join(apiSrcDir, 'index'));
 
-  // Bind exclusively to loopback on an ephemeral port to avoid port conflicts
   server = startServer({
-    port: 0,
-    host: '127.0.0.1',
+    port: EPHEMERAL_PORT,
+    host: LOOPBACK_HOST,
     app: createHostApp(),
     onReady: ({ url }) => {
       createWindow(url);
@@ -108,7 +108,7 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0 && server) {
       const { port } = server.address();
-      createWindow(`http://127.0.0.1:${port}`);
+      createWindow(`http://${LOOPBACK_HOST}:${port}`);
     }
   });
 });
@@ -122,10 +122,7 @@ app.on('window-all-closed', () => {
 app.on('will-quit', () => {
   if (server) {
     server.close();
-    // Force-close active keep-alive/SSE streams so the Electron process exits cleanly
-    if (typeof server.closeAllConnections === 'function') {
-      server.closeAllConnections();
-    }
+    forceCloseActiveConnections(server);
     server = null;
   }
 });

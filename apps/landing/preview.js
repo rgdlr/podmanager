@@ -24,7 +24,6 @@ const server = http.createServer((req, res) => {
 
   const filePath = path.join(PUBLIC_DIR, reqPath);
 
-  // Security: Prevent directory traversal outside of public folder
   if (!filePath.startsWith(PUBLIC_DIR)) {
     res.statusCode = 403;
     res.end('Forbidden');

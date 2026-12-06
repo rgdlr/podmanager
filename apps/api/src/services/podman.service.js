@@ -1,12 +1,9 @@
 const { execFile, spawn } = require('child_process');
 
-/**
- * Execute podman command safely using execFile
- */
 function runPodman(args, options = {}) {
   return new Promise((resolve, reject) => {
-    const maxBuffer = options.maxBuffer || 10 * 1024 * 1024; // 10MB default
-    const timeout = options.timeout || 60000; // 60s default timeout
+    const maxBuffer = options.maxBuffer || 10 * 1024 * 1024;
+    const timeout = options.timeout || 60000;
     execFile('podman', args, { maxBuffer, timeout, ...options }, (err, stdout, stderr) => {
       if (err) {
         const error = new Error(stderr.trim() || err.message);
@@ -20,9 +17,6 @@ function runPodman(args, options = {}) {
   });
 }
 
-/**
- * Execute podman command and parse JSON output
- */
 async function runPodmanJson(args) {
   const { stdout } = await runPodman(args);
   if (!stdout) return [];
@@ -34,7 +28,7 @@ async function runPodmanJson(args) {
 }
 
 const Podman = {
-  // System
+
   async getSystemInfo() {
     const raw = await runPodmanJson(['system', 'info', '--format', 'json']);
     return {
@@ -87,7 +81,6 @@ const Podman = {
     return { stdout, stderr };
   },
 
-  // Containers
   async listContainers(all = true) {
     const args = ['ps', '--format', 'json'];
     if (all) args.push('-a');
@@ -171,21 +164,18 @@ const Podman = {
     if (pod) args.push('--pod', pod);
     else if (network) args.push('--network', network);
 
-    // Ports
     const portList = Array.isArray(ports) ? ports : ports.split('\n');
     for (const p of portList) {
       const trimmed = p.trim();
       if (trimmed) args.push('-p', trimmed);
     }
 
-    // Envs
     const envList = Array.isArray(envs) ? envs : envs.split('\n');
     for (const e of envList) {
       const trimmed = e.trim();
       if (trimmed) args.push('-e', trimmed);
     }
 
-    // Volumes
     const volList = Array.isArray(volumes) ? volumes : volumes.split('\n');
     for (const v of volList) {
       const trimmed = v.trim();
@@ -195,7 +185,7 @@ const Podman = {
     args.push(image.trim());
 
     if (cmd && cmd.trim()) {
-      // Split command respecting basic space separation or pass as shell
+
       const cmdParts = cmd.trim().split(/\s+/);
       args.push(...cmdParts);
     }
@@ -237,7 +227,6 @@ const Podman = {
     return await runPodman(args, { timeout: 30000 });
   },
 
-  // Pods
   async listPods() {
     const pods = await runPodmanJson(['pod', 'ps', '--format', 'json']);
     return Array.isArray(pods) ? pods : [];
@@ -282,7 +271,6 @@ const Podman = {
     return { podId: stdout.trim(), stderr };
   },
 
-  // Images
   async listImages() {
     const images = await runPodmanJson(['images', '--format', 'json']);
     return Array.isArray(images) ? images : [];
@@ -326,7 +314,6 @@ const Podman = {
     return await runPodman(args);
   },
 
-  // Volumes
   async listVolumes() {
     const volumes = await runPodmanJson(['volume', 'ls', '--format', 'json']);
     return Array.isArray(volumes) ? volumes : [];
@@ -351,7 +338,6 @@ const Podman = {
     return await runPodman(args);
   },
 
-  // Networks
   async listNetworks() {
     const networks = await runPodmanJson(['network', 'ls', '--format', 'json']);
     return Array.isArray(networks) ? networks : [];
@@ -376,7 +362,6 @@ const Podman = {
     return await runPodman(['network', 'rm', name]);
   },
 
-  // Events
   async getEvents(since = '24h') {
     try {
       const args = ['events', '--stream=false', '--format', 'json'];

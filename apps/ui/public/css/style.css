@@ -1,9 +1,5 @@
-/* ==========================================================================
-   PODMANAGER — MINIMAL APPLE-INSPIRED DESIGN SYSTEM
-   ========================================================================== */
-
 :root {
-  /* Color Palette — Apple Dark Minimal */
+
   --bg-app: #000000;
   --bg-sidebar: #0a0a0c;
   --bg-card: #141416;
@@ -12,13 +8,11 @@
   --bg-control: #222226;
   --bg-control-hover: #2a2a2f;
 
-  /* Borders & Hairlines */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-muted: rgba(255, 255, 255, 0.12);
 
-  /* Podman Brand Signature Palette rgb(95, 36, 107) */
-  --podman-purple-dark: rgb(95, 36, 107);       /* #5f246b official Podman brand */
-  --podman-purple: #8f389b;                     /* Accessible vibrant purple for dark theme */
+  --podman-purple-dark: rgb(95, 36, 107);
+  --podman-purple: #8f389b;
   --podman-purple-hover: #a144ad;
   --podman-purple-soft: rgba(143, 56, 155, 0.18);
   --podman-purple-border: rgba(143, 56, 155, 0.35);
@@ -29,12 +23,10 @@
   --brand-primary-soft: var(--podman-purple-soft);
   --border-focus: var(--podman-purple);
 
-  /* Typography */
   --text-primary: #f5f5f7;
   --text-secondary: #86868b;
   --text-tertiary: #515156;
 
-  /* System Accents — Apple Human Interface Guidelines */
   --apple-green: #30d158;
   --apple-green-soft: rgba(48, 209, 88, 0.14);
 
@@ -47,14 +39,12 @@
   --apple-blue: #0a84ff;
   --apple-blue-soft: rgba(10, 132, 255, 0.14);
 
-  /* Geometry & Radii */
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 9999px;
 
-  /* Homogeneous Layout & Control Dimensions */
   --control-height: 34px;
   --control-height-sm: 28px;
   --sidebar-width: 250px;
@@ -62,10 +52,6 @@
   --page-padding: 32px;
   --card-gap: 20px;
 }
-
-/* ==========================================================================
-   RESET & FOUNDATIONS
-   ========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -85,13 +71,11 @@ body {
   line-height: 1.47;
 }
 
-/* Accessibility Focus Outline */
 :focus-visible {
   outline: 2px solid var(--podman-purple);
   outline-offset: 2px;
 }
 
-/* Skip link for screen reader & keyboard accessibility */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -110,10 +94,6 @@ body {
 .skip-link:focus {
   top: 16px;
 }
-
-/* ==========================================================================
-   SIDEBAR (APPLE MACOS/IPADOS STYLE)
-   ========================================================================== */
 
 .sidebar-backdrop {
   position: fixed;
@@ -240,7 +220,6 @@ aside.sidebar {
   stroke: #d896f5;
 }
 
-/* Badges — Minimal Translucent Pills */
 .nav-badge {
   font-size: 11px;
   font-weight: 500;
@@ -284,10 +263,6 @@ aside.sidebar {
 .status-dot.offline {
   background-color: var(--apple-red);
 }
-
-/* ==========================================================================
-   APP CONTAINER & HEADER
-   ========================================================================== */
 
 .app-container {
   margin-left: var(--sidebar-width);
@@ -374,7 +349,6 @@ header.top-header {
   border-color: var(--border-muted);
 }
 
-/* Refresh Selector — Apple segmented picker */
 .refresh-control {
   display: inline-flex;
   align-items: center;
@@ -439,10 +413,6 @@ header.top-header {
   color: #fff;
 }
 
-/* ==========================================================================
-   BUTTONS (HOMOGENEOUS SIZES & PODMAN BRAND)
-   ========================================================================== */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -486,7 +456,6 @@ header.top-header {
   padding: 0;
 }
 
-/* Podman Brand Primary Button */
 .btn-primary {
   background: linear-gradient(135deg, #9439a3, #5f246b);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -547,11 +516,6 @@ header.top-header {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
-/* ==========================================================================
-/* ==========================================================================
-   FLOATING ACTION DROPDOWN MENUS (HOMOGENEOUS ROWS & PORTAL)
-   ========================================================================== */
 
 .floating-action-menu {
   position: fixed;
@@ -655,10 +619,6 @@ header.top-header {
   margin: 4px 0;
 }
 
-/* ==========================================================================
-   HOMOGENEOUS SECTION LAYOUT & SPACING
-   ========================================================================== */
-
 main.main-content {
   flex: 1;
   padding: var(--page-padding);
@@ -675,7 +635,6 @@ main.main-content {
   display: block;
 }
 
-/* Live Events View: fills viewport height and scrolls internally keeping filter toolbar pinned */
 #view-events.active {
   display: flex;
   flex-direction: column;
@@ -703,7 +662,6 @@ main.main-content {
   overscroll-behavior: contain;
 }
 
-/* Section Header (Uniform across all tabs) */
 .section-header {
   display: flex;
   align-items: center;
@@ -717,7 +675,6 @@ main.main-content {
   letter-spacing: -0.4px;
 }
 
-/* Homogeneous Toolbar */
 .toolbar {
   display: flex;
   align-items: center;
@@ -741,7 +698,6 @@ main.main-content {
   gap: 8px;
 }
 
-/* Minimal Search Box (Homogeneous 34px) */
 .search-box {
   position: relative;
   flex: 1;
@@ -783,7 +739,6 @@ main.main-content {
   pointer-events: none;
 }
 
-/* Segmented Control Filter (Homogeneous 34px) */
 .segmented-control {
   display: inline-flex;
   align-items: stretch;
@@ -822,7 +777,6 @@ main.main-content {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
-/* Native select fallback */
 .filter-select {
   height: var(--control-height);
   padding: 0 10px;
@@ -835,10 +789,6 @@ main.main-content {
   cursor: pointer;
   box-sizing: border-box;
 }
-
-/* ==========================================================================
-   METRICS GRID & CARDS (NO LEFT BORDER COLORS)
-   ========================================================================== */
 
 .metrics-grid {
   display: grid;
@@ -862,7 +812,6 @@ main.main-content {
   border-color: var(--border-muted);
 }
 
-/* No left colored borders! Clean typography */
 .metric-title {
   font-size: 12px;
   color: var(--text-secondary);
@@ -902,7 +851,6 @@ main.main-content {
   stroke-width: 2;
 }
 
-/* Layout Grid Cards */
 .cards-row {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -947,7 +895,6 @@ main.main-content {
   padding: 20px;
 }
 
-/* Specs Grid */
 .specs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -991,7 +938,6 @@ main.main-content {
   color: var(--apple-purple);
 }
 
-/* Disk usage list */
 .disk-list {
   display: flex;
   flex-direction: column;
@@ -1028,10 +974,6 @@ main.main-content {
   border-radius: 3px;
   background-color: var(--apple-blue);
 }
-
-/* ==========================================================================
-   HOMOGENEOUS DATA TABLES
-   ========================================================================== */
 
 .table-responsive {
   width: 100%;
@@ -1087,7 +1029,6 @@ table.data-table tr.table-row-item:hover td {
   background-color: rgba(255, 255, 255, 0.03);
 }
 
-/* Minimal Status Pills (No harsh boxes) */
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -1171,10 +1112,6 @@ table.data-table tr.table-row-item:hover td {
   gap: 5px;
   flex-wrap: wrap;
 }
-
-/* ==========================================================================
-   EXPANDABLE ROW FOR MOBILE (DETAIL DRAWER)
-   ========================================================================== */
 
 .col-actions-header,
 .col-actions-cell {
@@ -1263,10 +1200,6 @@ table.data-table tr.table-row-item:hover td {
 .drawer-actions {
   display: none;
 }
-
-/* ==========================================================================
-   MODALS & SHEETS (APPLE GLASS STYLE)
-   ========================================================================== */
 
 .modal-overlay {
   position: fixed;
@@ -1364,7 +1297,6 @@ table.data-table tr.table-row-item:hover td {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Modal Subheader / Secondary Header */
 .modal-subheader {
   padding: 8px 20px;
   background-color: rgba(255, 255, 255, 0.02);
@@ -1439,7 +1371,6 @@ table.data-table tr.table-row-item:hover td {
   flex-shrink: 0;
 }
 
-/* Forms */
 .form-group {
   margin-bottom: 14px;
 }
@@ -1490,7 +1421,6 @@ table.data-table tr.table-row-item:hover td {
   margin-top: 6px;
 }
 
-/* Terminal Viewer */
 .terminal-viewer {
   background-color: #09090b;
   border: 1px solid var(--border-subtle);
@@ -1513,10 +1443,6 @@ table.data-table tr.table-row-item:hover td {
   justify-content: space-between;
   margin-bottom: 10px;
 }
-
-/* ==========================================================================
-   TOAST NOTIFICATIONS (NO LEFT BORDER COLORS)
-   ========================================================================== */
 
 #toast-container {
   position: fixed;
@@ -1549,7 +1475,6 @@ table.data-table tr.table-row-item:hover td {
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* No left colored stripes — minimal dot badge instead */
 .toast-dot {
   width: 7px;
   height: 7px;
@@ -1579,7 +1504,6 @@ table.data-table tr.table-row-item:hover td {
   word-break: break-word;
 }
 
-/* Empty States */
 .empty-state {
   padding: 48px 20px;
   text-align: center;
@@ -1635,7 +1559,6 @@ table.data-table tr.table-row-item:hover td {
   100% { transform: rotate(360deg); }
 }
 
-/* ================= Skeleton Loaders ================= */
 .skeleton {
   background: linear-gradient(
     90deg,
@@ -1714,17 +1637,8 @@ table.data-table tr.table-row-item:hover td {
   }
 }
 
-/* ==========================================================================
-   MOBILE & TABLET RESPONSIVE RULES (HOMOGENEOUS EXPANDABLE TABLES)
-   ========================================================================== */
-
-/* ==========================================================================
-   MOBILE & TABLET RESPONSIVE RULES (HOMOGENEOUS EXPANDABLE TABLES)
-   ========================================================================== */
-
-/* Tablet & Intermediate Viewports (<= 1024px) */
 @media (max-width: 1024px) {
-  /* Off-canvas sidebar on tablet */
+
   aside.sidebar {
     width: 280px;
     max-width: 82vw;
@@ -1772,7 +1686,6 @@ table.data-table tr.table-row-item:hover td {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Compact Header on Tablet / Reduced Windows */
   .btn-label-desktop {
     display: none !important;
   }
@@ -1786,7 +1699,6 @@ table.data-table tr.table-row-item:hover td {
     display: none !important;
   }
 
-  /* Tablet Table Rules: Hide secondary columns & enable expandable rows */
   .col-hide-tablet {
     display: none !important;
   }
@@ -1817,13 +1729,11 @@ table.data-table tr.table-row-item:hover td {
   }
 }
 
-/* Mobile Viewports (<= 768px) */
 @media (max-width: 768px) {
   :root {
     --page-padding: 16px;
   }
 
-  /* Header on Mobile */
   header.top-header {
     padding: 0 var(--page-padding);
     gap: 8px;
@@ -1841,7 +1751,6 @@ table.data-table tr.table-row-item:hover td {
     padding: var(--page-padding);
   }
 
-  /* Toolbar */
   .toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -1880,7 +1789,6 @@ table.data-table tr.table-row-item:hover td {
     flex: 1;
   }
 
-  /* Mobile Tables — Hide secondary columns & header actions */
   .col-hide-mobile {
     display: none !important;
   }
@@ -1927,7 +1835,6 @@ table.data-table tr.table-row-item:hover td {
     padding: 10px 12px;
   }
 
-  /* Modals on Mobile — Slide up Bottom Sheet */
   .modal-overlay {
     padding: 0;
     align-items: flex-end;

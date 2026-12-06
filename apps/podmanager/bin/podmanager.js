@@ -34,9 +34,6 @@ function parsePort(rawPort) {
   return port;
 }
 
-/**
- * Resolve API and UI directories for both published npm tarballs and local monorepo runs.
- */
 function resolveRuntimePaths() {
   const packagedSrcDir = path.resolve(__dirname, '../src');
   const isPackaged = fs.existsSync(path.join(packagedSrcDir, 'index.js'));
@@ -56,10 +53,7 @@ function ensurePodmanAvailable() {
   }
 }
 
-/**
- * Open the given URL in the user's default browser without keeping the child attached.
- */
-function openBrowser(url) {
+function openBrowserDetached(url) {
   const [command, args] =
     process.platform === 'darwin'
       ? ['open', [url]]
@@ -72,9 +66,6 @@ function openBrowser(url) {
   child.unref();
 }
 
-/**
- * Compose the static UI assets with the pure API application and SPA fallback.
- */
 function createHostApp(srcDir, uiDir) {
   const { createApp } = require(path.join(srcDir, 'app'));
   const hostApp = express();
@@ -125,7 +116,7 @@ function main() {
     app: createHostApp(srcDir, uiDir),
     onReady: ({ url }) => {
       if (values.open) {
-        openBrowser(url);
+        openBrowserDetached(url);
       }
     },
   });

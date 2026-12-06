@@ -1,8 +1,3 @@
-/**
- * Podman Web UI Application Controller
- */
-
-// Application State
 const state = {
   activeView: 'dashboard',
   systemInfo: null,
@@ -39,7 +34,6 @@ const state = {
   }
 };
 
-// Row details expansion for mobile & tablet (persists across auto-refresh)
 function toggleRowDetails(rowId, btnElement) {
   const row = document.getElementById(rowId);
   if (!row) return;
@@ -58,9 +52,7 @@ function toggleRowDetails(rowId, btnElement) {
   }
 }
 
-// Click anywhere on a table row item to toggle drawer expansion (except on action buttons, links, copy badges)
 document.addEventListener('click', (e) => {
-  // Only activate row-click expansion on tablet & mobile viewports (where drawer info exists)
   if (window.innerWidth > 1024) return;
 
   if (e.target.closest('.action-trigger-btn') || 
@@ -83,7 +75,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Floating Action Dropdown Menu (Portal on document.body to prevent clipping & auto-refresh destruction)
 let activeDropdownContext = null;
 
 function openFloatingDropdown(type, id, triggerBtn, event) {
@@ -96,7 +87,6 @@ function openFloatingDropdown(type, id, triggerBtn, event) {
 
   const rawId = decodeURIComponent(id);
 
-  // Toggle close if clicking on the same button while already open
   if (activeDropdownContext && 
       (activeDropdownContext.id === id || activeDropdownContext.id === rawId) && 
       activeDropdownContext.type === type && 
@@ -120,13 +110,11 @@ function openFloatingDropdown(type, id, triggerBtn, event) {
   const menuWidth = menu.offsetWidth || 180;
   const menuHeight = menu.offsetHeight || 190;
 
-  // Calculate vertical position (prefer below, flip above if overflowing bottom)
   let top = rect.bottom + 4;
   if (top + menuHeight > window.innerHeight - 8) {
     top = Math.max(8, rect.top - menuHeight - 4);
   }
 
-  // Calculate horizontal position (align right edge to button right edge)
   let left = rect.right - menuWidth;
   if (left < 8) left = 8;
   if (left + menuWidth > window.innerWidth - 8) {
@@ -307,11 +295,9 @@ function getActionMenuItems(type, id) {
   return '';
 }
 
-// Global listeners to close floating dropdown
 document.addEventListener('click', (e) => {
   const menu = document.getElementById('floating-action-dropdown');
   if (!menu || menu.style.display === 'none') return;
-  // If clicked inside dropdown menu or on any action trigger button, do not close here
   if (e.target.closest && (e.target.closest('#floating-action-dropdown') || e.target.closest('.action-trigger-btn'))) {
     return;
   }
@@ -324,7 +310,6 @@ document.addEventListener('keydown', (e) => {
 
 window.addEventListener('resize', closeFloatingDropdown);
 
-// Format utilities
 const formatBytes = (bytes, decimals = 2) => {
   if (!+bytes) return '0 B';
   const k = 1024;
@@ -342,7 +327,6 @@ const formatTime = (timestamp) => {
 
 const shortId = (id) => (id ? id.substring(0, 12) : '-');
 
-// Toast Notification
 function showToast(title, message = '', type = 'info') {
   const container = document.getElementById('toast-container');
   if (!container) return;
@@ -377,7 +361,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// Modal Handlers
 function openModal(modalId) {
   const modal = document.getElementById(modalId);
   if (modal) {
@@ -396,7 +379,6 @@ function closeModal(modalId) {
   }
 }
 
-// Main View Navigation
 function switchView(viewName, updateUrl = true) {
   const validViews = ['dashboard', 'containers', 'pods', 'images', 'volumes', 'networks', 'events'];
   if (!validViews.includes(viewName)) {
@@ -426,7 +408,6 @@ function switchView(viewName, updateUrl = true) {
     pageTitle.textContent = titles[viewName] || 'Podmanager';
   }
 
-  // Synchronize state with browser URL
   if (updateUrl && window.history && window.history.pushState) {
     const url = new URL(window.location);
     if (viewName === 'dashboard') {
@@ -437,22 +418,18 @@ function switchView(viewName, updateUrl = true) {
     window.history.pushState({ view: viewName }, '', url.pathname + url.search + url.hash);
   }
 
-  // If navigating to events view, render immediately from cached state
   if (viewName === 'events') {
     renderEvents();
   }
 
-  // Refresh active view data immediately
   refreshData();
 }
 
-// Data Fetching & Sync
 async function refreshData() {
   const refreshIcon = document.getElementById('refresh-icon');
   if (refreshIcon) refreshIcon.classList.add('spin');
 
   try {
-    // Parallel fetch core lists and all sections for sidebar badges
     const [infoRes, dfRes, containersRes, podsRes, imagesRes, volumesRes, networksRes] = await Promise.all([
       API.getSystemInfo().catch(e => null),
       API.getSystemDf().catch(e => null),
@@ -486,10 +463,8 @@ async function refreshData() {
       state.loading.networks = false;
     }
 
-    // Update navigation counter badges for all sections
     updateBadges();
 
-    // Render current active view
     if (state.activeView === 'dashboard') {
       renderDashboard();
     } else if (state.activeView === 'containers') {
@@ -571,9 +546,6 @@ function updateSystemStatus(isOnline) {
   }
 }
 
-// ----------------- RENDER VIEWS -----------------
-
-// 1. Dashboard View
 function renderDashboard() {
   const runningContainers = state.containers.filter(c => c.State === 'running').length;
 
@@ -582,7 +554,6 @@ function renderDashboard() {
   document.getElementById('dash-stat-pods').textContent = state.pods.length;
   document.getElementById('dash-stat-images').textContent = state.images.length;
 
-  // Host specs
   const host = state.systemInfo?.host || {};
   const ver = state.systemInfo?.version || {};
   const store = state.systemInfo?.store || {};
@@ -601,7 +572,6 @@ function renderDashboard() {
     rootlessBadge.className = host.rootless ? 'tag-badge rootless' : 'tag-badge';
   }
 
-  // Disk usage list
   const diskContainer = document.getElementById('dash-disk-list');
   if (diskContainer && state.dfInfo.length > 0) {
     diskContainer.innerHTML = state.dfInfo.map(item => `
@@ -619,7 +589,6 @@ function renderDashboard() {
   }
 }
 
-// Skeleton Generator for Tables
 function renderTableSkeletons(type, count = 5) {
   const rows = [];
   for (let i = 0; i < count; i++) {
@@ -729,7 +698,6 @@ function renderTableSkeletons(type, count = 5) {
   return rows.join('');
 }
 
-// 2. Containers View
 function renderContainers() {
   const tbody = document.getElementById('containers-tbody');
   if (!tbody) return;
@@ -842,7 +810,6 @@ function formatPorts(ports) {
   }).join(' ');
 }
 
-// 3. Pods View
 function renderPods() {
   const tbody = document.getElementById('pods-tbody');
   if (!tbody) return;
@@ -931,7 +898,6 @@ function renderPods() {
   }).join('');
 }
 
-// 4. Images View
 function renderImages() {
   const tbody = document.getElementById('images-tbody');
   if (!tbody) return;
@@ -1026,7 +992,6 @@ function renderImages() {
   }).join('');
 }
 
-// 5. Volumes View
 function renderVolumes() {
   const tbody = document.getElementById('volumes-tbody');
   if (!tbody) return;
@@ -1102,7 +1067,6 @@ function renderVolumes() {
   }).join('');
 }
 
-// 6. Networks View
 function renderNetworks() {
   const tbody = document.getElementById('networks-tbody');
   if (!tbody) return;
@@ -1188,7 +1152,6 @@ function renderNetworks() {
   }).join('');
 }
 
-// 7. Events Log
 async function loadEvents(force = false) {
   try {
     const res = await API.getEvents('24h');
@@ -1196,7 +1159,6 @@ async function loadEvents(force = false) {
       if (force || state.events.length === 0) {
         state.events = res.data;
       } else {
-        // Merge without duplicating
         const existingKeys = new Set(state.events.map(e => `${e.time || e.Time}_${e.timeNano || ''}_${e.ID || e.Name}_${e.Status || e.Action}`));
         for (const item of res.data) {
           const key = `${item.time || item.Time}_${item.timeNano || ''}_${item.ID || item.Name}_${item.Status || item.Action}`;
@@ -1234,7 +1196,6 @@ function initEventStream() {
       } catch {}
     };
     eventSource.onerror = () => {
-      // Reconnect handled automatically by EventSource
     };
   } catch (err) {
     console.warn('Events SSE not supported or blocked:', err);
@@ -1300,9 +1261,6 @@ function renderEvents() {
   }).join('');
 }
 
-// ----------------- ACTIONS -----------------
-
-// Container Actions
 async function actionContainer(id, action) {
   try {
     showToast('Executing...', `${action.toUpperCase()} container ${shortId(id)}`, 'info');
@@ -1332,7 +1290,6 @@ function confirmDeleteContainer(id, name) {
   }
 }
 
-// Pod Actions
 async function actionPod(id, action) {
   try {
     showToast('Executing...', `${action.toUpperCase()} pod ${shortId(id)}`, 'info');
@@ -1360,7 +1317,6 @@ function confirmDeletePod(id, name) {
   }
 }
 
-// Image Actions
 function confirmDeleteImage(id, name) {
   if (confirm(`Are you sure you want to remove image "${name}"?`)) {
     API.removeImage(id, true)
@@ -1374,7 +1330,6 @@ function confirmDeleteImage(id, name) {
   }
 }
 
-// Volume Actions
 function deleteVolume(name) {
   if (confirm(`Are you sure you want to delete volume "${decodeURIComponent(name)}"?`)) {
     API.removeVolume(name, true)
@@ -1388,7 +1343,6 @@ function deleteVolume(name) {
   }
 }
 
-// Network Actions
 function deleteNetwork(name) {
   if (confirm(`Are you sure you want to delete network "${decodeURIComponent(name)}"?`)) {
     API.removeNetwork(name)
@@ -1402,7 +1356,6 @@ function deleteNetwork(name) {
   }
 }
 
-// System Prune
 async function executePrune(type) {
   if (!confirm(`Are you sure you want to prune ${type}? This will delete unused data irreversibly.`)) {
     return;
@@ -1418,7 +1371,6 @@ async function executePrune(type) {
   }
 }
 
-// Inspect Modal
 async function inspectItem(type, id) {
   openModal('inspect-modal');
   const inspectTitle = document.getElementById('inspect-modal-title');
@@ -1441,14 +1393,12 @@ async function inspectItem(type, id) {
   }
 }
 
-// Container Logs Viewer
 function viewContainerLogs(id, name) {
   state.logsConfig.containerId = id;
   state.logsConfig.containerName = name;
   openModal('logs-modal');
   document.getElementById('logs-modal-title').textContent = `Logs: ${name}`;
 
-  // Sync button active states
   const autoBtn = document.getElementById('btn-logs-autoscroll');
   if (autoBtn) autoBtn.classList.toggle('active', state.logsConfig.autoscroll);
   const timeBtn = document.getElementById('btn-logs-timestamps');
@@ -1496,7 +1446,6 @@ function restartLogsStream() {
     });
 
     sse.onerror = () => {
-      // fallback to static log fetch if streaming encounters error
       API.getContainerLogs(id, tail, timestamps).then(res => {
         viewer.textContent = res.logs || 'No logs available.';
         if (state.logsConfig.autoscroll) {
@@ -1549,7 +1498,6 @@ function clearLogsViewer() {
   if (viewer) viewer.textContent = '';
 }
 
-// Container Exec Terminal
 let activeExecContainerId = null;
 function openExecModal(id, name) {
   activeExecContainerId = id;
@@ -1578,7 +1526,6 @@ async function runContainerExec() {
   }
 }
 
-// Create Container Modal
 function openCreateContainerModal(prefillImage = '') {
   openModal('create-container-modal');
   if (prefillImage) {
@@ -1617,7 +1564,6 @@ async function handleCreateContainer(e) {
   }
 }
 
-// Create Pod Modal
 async function handleCreatePod(e) {
   e.preventDefault();
   const name = document.getElementById('create-pod-name').value.trim();
@@ -1634,7 +1580,6 @@ async function handleCreatePod(e) {
   }
 }
 
-// Pull Image Modal
 function handlePullImage(e) {
   e.preventDefault();
   const image = document.getElementById('pull-image-input').value.trim();
@@ -1688,7 +1633,6 @@ function handlePullImage(e) {
   }
 }
 
-// Create Volume Modal
 async function handleCreateVolume(e) {
   e.preventDefault();
   const name = document.getElementById('create-vol-name').value.trim();
@@ -1705,7 +1649,6 @@ async function handleCreateVolume(e) {
   }
 }
 
-// Create Network Modal
 async function handleCreateNetwork(e) {
   e.preventDefault();
   const name = document.getElementById('create-net-name').value.trim();
@@ -1724,7 +1667,6 @@ async function handleCreateNetwork(e) {
   }
 }
 
-// Setup Auto Refresh
 function setupAutoRefresh() {
   const select = document.getElementById('refresh-interval-select');
   if (!select) return;
@@ -1744,7 +1686,6 @@ function setupAutoRefresh() {
   updateInterval();
 }
 
-// Mobile Navigation Toggle
 function toggleMobileSidebar(open) {
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
@@ -1767,14 +1708,11 @@ function toggleMobileSidebar(open) {
   }
 }
 
-// Event Listeners Initialization
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile drawer controls
   document.getElementById('btn-menu-toggle')?.addEventListener('click', () => toggleMobileSidebar());
   document.getElementById('btn-sidebar-close')?.addEventListener('click', () => toggleMobileSidebar(false));
   document.getElementById('sidebar-backdrop')?.addEventListener('click', () => toggleMobileSidebar(false));
 
-  // Navigation tabs with mobile auto-collapse and keyboard support
   document.querySelectorAll('.nav-link[data-view]').forEach(link => {
     const handleNav = (e) => {
       e.preventDefault();
@@ -1790,7 +1728,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Global Keyboard Navigation (Escape closes modals or mobile drawer)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeFloatingDropdown();
@@ -1803,21 +1740,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Manual refresh button
   document.getElementById('btn-refresh-manual')?.addEventListener('click', () => {
     refreshData();
   });
 
-  // Auto-refresh config
   setupAutoRefresh();
 
-  // Filter & Search inputs
   document.getElementById('container-search')?.addEventListener('input', (e) => {
     state.containerFilter.search = e.target.value;
     renderContainers();
   });
 
-  // Container status segmented control
   document.querySelectorAll('#container-status-segmented .segment-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#container-status-segmented .segment-btn').forEach(b => {
@@ -1831,7 +1764,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Fallback native select if present
   document.getElementById('container-status-filter')?.addEventListener('change', (e) => {
     state.containerFilter.status = e.target.value;
     renderContainers();
@@ -1862,27 +1794,23 @@ document.addEventListener('DOMContentLoaded', () => {
     renderEvents();
   });
 
-  // Forms submission
   document.getElementById('form-create-container')?.addEventListener('submit', handleCreateContainer);
   document.getElementById('form-create-pod')?.addEventListener('submit', handleCreatePod);
   document.getElementById('form-pull-image')?.addEventListener('submit', handlePullImage);
   document.getElementById('form-create-volume')?.addEventListener('submit', handleCreateVolume);
   document.getElementById('form-create-network')?.addEventListener('submit', handleCreateNetwork);
 
-  // Exec run button & Enter key
   document.getElementById('btn-run-exec')?.addEventListener('click', runContainerExec);
   document.getElementById('exec-cmd-input')?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') runContainerExec();
   });
 
-  // Copy inspect JSON
   document.getElementById('btn-copy-inspect')?.addEventListener('click', () => {
     const text = document.getElementById('inspect-content').textContent;
     navigator.clipboard.writeText(text);
     showToast('Copied to Clipboard', 'Inspection JSON copied', 'info');
   });
 
-  // Modal overlay click outside to close
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) {
@@ -1891,7 +1819,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Popstate listener for browser back/forward navigation
   window.addEventListener('popstate', () => {
     const params = new URLSearchParams(window.location.search);
     const viewFromQuery = params.get('view');
@@ -1900,7 +1827,6 @@ document.addEventListener('DOMContentLoaded', () => {
     switchView(target, false);
   });
 
-  // Initial load from URL state
   const initialParams = new URLSearchParams(window.location.search);
   const initialViewQuery = initialParams.get('view');
   const initialViewHash = window.location.hash ? window.location.hash.replace(/^#\/?/, '') : null;

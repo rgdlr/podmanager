@@ -4,14 +4,12 @@ const asyncHandler = require('../middlewares/async-handler.middleware');
 
 const router = express.Router();
 
-// GET /api/events
 router.get('/', asyncHandler(async (req, res) => {
   const since = req.query.since || '24h';
   const events = await Podman.getEvents(since);
   res.json({ success: true, data: events });
 }));
 
-// GET /api/events/stream - Real-time events SSE stream
 router.get('/stream', (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
@@ -32,7 +30,7 @@ router.get('/stream', (req, res) => {
   });
 
   proc.stderr.on('data', () => {
-    // ignore stderr noise
+
   });
 
   const heartbeat = setInterval(() => {

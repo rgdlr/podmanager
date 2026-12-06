@@ -8,13 +8,11 @@
   <link rel="icon" type="image/webp" href="/podmanager.webp">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
+
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Mobile Backdrop Overlay -->
   <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
-  <!-- Left Sidebar Navigation -->
   <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation">
     <div class="sidebar-brand">
       <div style="display:flex; align-items:center; gap:12px;">
@@ -24,7 +22,7 @@
           <div class="brand-subtitle">Check & Management</div>
         </div>
       </div>
-      <!-- Mobile Close Button -->
+
       <button class="btn-sidebar-close" id="btn-sidebar-close" aria-label="Close navigation sidebar">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
@@ -96,11 +94,10 @@
     </div>
   </aside>
 
-  <!-- Main Container -->
   <div class="app-container">
     <header class="top-header">
       <div class="header-left">
-        <!-- Mobile Menu Toggle Button -->
+
         <button class="btn btn-secondary btn-icon-only menu-toggle-btn" id="btn-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -108,13 +105,12 @@
       </div>
 
       <div class="header-right">
-        <!-- Quick Prune (Left of Refresh) -->
+
         <button class="btn btn-secondary btn-header-action" onclick="openModal('prune-modal')" title="Prune System Resources" aria-label="Prune System Resources">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
           <span class="btn-label-desktop">Prune</span>
         </button>
 
-        <!-- Compact Auto Refresh -->
         <div class="refresh-control" title="Auto-refresh interval">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           <span class="refresh-label">Refresh:</span>
@@ -128,7 +124,6 @@
           </select>
         </div>
 
-        <!-- Manual Refresh Button -->
         <button class="btn btn-secondary btn-icon-only" id="btn-refresh-manual" title="Refresh Now" aria-label="Refresh data">
           <svg id="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
         </button>
@@ -137,9 +132,8 @@
 
     <main class="main-content" id="main-content" tabindex="-1">
 
-      <!-- ================= 1. DASHBOARD VIEW ================= -->
       <section id="view-dashboard" class="view-section active">
-        <!-- Metric Cards -->
+
         <div class="metrics-grid">
           <div class="metric-card running">
             <div>
@@ -186,9 +180,8 @@
           </div>
         </div>
 
-        <!-- System & Disk Info Row -->
         <div class="cards-row">
-          <!-- Host & Engine Specs -->
+
           <div class="card">
             <div class="card-header">
               <div class="card-title">
@@ -231,7 +224,6 @@
             </div>
           </div>
 
-          <!-- Disk & Storage breakdown -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">
@@ -249,7 +241,6 @@
 
       </section>
 
-      <!-- ================= 2. CONTAINERS VIEW ================= -->
       <section id="view-containers" class="view-section">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -352,7 +343,6 @@
         </div>
       </section>
 
-      <!-- ================= 3. PODS VIEW ================= -->
       <section id="view-pods" class="view-section">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -441,7 +431,6 @@
         </div>
       </section>
 
-      <!-- ================= 4. IMAGES VIEW ================= -->
       <section id="view-images" class="view-section">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -519,7 +508,6 @@
         </div>
       </section>
 
-      <!-- ================= 5. VOLUMES VIEW ================= -->
       <section id="view-volumes" class="view-section">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -578,7 +566,6 @@
         </div>
       </section>
 
-      <!-- ================= 6. NETWORKS VIEW ================= -->
       <section id="view-networks" class="view-section">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -641,7 +628,6 @@
         </div>
       </section>
 
-      <!-- ================= 7. LIVE EVENTS VIEW ================= -->
       <section id="view-events" class="view-section">
         <div class="toolbar">
           <div class="toolbar-left">
@@ -672,9 +658,6 @@
     </main>
   </div>
 
-  <!-- ================= MODALS ================= -->
-
-  <!-- Modal: Run / Create Container -->
   <div class="modal-overlay" id="create-container-modal">
     <div class="modal-container large">
       <div class="modal-header">
@@ -742,7 +725,6 @@
     </div>
   </div>
 
-  <!-- Modal: Create Pod -->
   <div class="modal-overlay" id="create-pod-modal">
     <div class="modal-container">
       <div class="modal-header">
@@ -771,7 +753,6 @@
     </div>
   </div>
 
-  <!-- Modal: Pull Image -->
   <div class="modal-overlay" id="pull-image-modal">
     <div class="modal-container">
       <div class="modal-header">
@@ -797,7 +778,6 @@
     </div>
   </div>
 
-  <!-- Modal: Create Volume -->
   <div class="modal-overlay" id="create-volume-modal">
     <div class="modal-container">
       <div class="modal-header">
@@ -825,7 +805,6 @@
     </div>
   </div>
 
-  <!-- Modal: Create Network -->
   <div class="modal-overlay" id="create-network-modal">
     <div class="modal-container">
       <div class="modal-header">
@@ -867,7 +846,6 @@
     </div>
   </div>
 
-  <!-- Modal: Inspect JSON -->
   <div class="modal-overlay" id="inspect-modal">
     <div class="modal-container xlarge">
       <div class="modal-header">
@@ -893,7 +871,6 @@
     </div>
   </div>
 
-  <!-- Modal: Container Logs Viewer -->
   <div class="modal-overlay" id="logs-modal">
     <div class="modal-container xlarge">
       <div class="modal-header">
@@ -936,7 +913,6 @@
     </div>
   </div>
 
-  <!-- Modal: Exec Command -->
   <div class="modal-overlay" id="exec-modal">
     <div class="modal-container large">
       <div class="modal-header">
@@ -961,7 +937,6 @@
     </div>
   </div>
 
-  <!-- Modal: Prune System -->
   <div class="modal-overlay" id="prune-modal">
     <div class="modal-container">
       <div class="modal-header">
@@ -1015,13 +990,10 @@
     </div>
   </div>
 
-  <!-- Floating Action Menu Portal (Rendered at root to prevent overflow clipping & auto-refresh destruction) -->
   <div id="floating-action-dropdown" class="floating-action-menu" role="menu" aria-label="Item Actions" style="display:none;"></div>
 
-  <!-- Toast Container -->
   <div id="toast-container"></div>
 
-  <!-- Scripts -->
   <script src="/js/api.js"></script>
   <script src="/js/app.js"></script>
 </body>

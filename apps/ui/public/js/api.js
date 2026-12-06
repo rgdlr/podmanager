@@ -1,6 +1,3 @@
-/**
- * Podman Web UI API Client
- */
 const API = {
   async request(endpoint, options = {}) {
     const defaultHeaders = {
@@ -41,7 +38,6 @@ const API = {
     }
   },
 
-  // System
   getSystemInfo() {
     return this.request('/api/system/info');
   },
@@ -52,7 +48,6 @@ const API = {
     return this.request('/api/system/prune', { method: 'POST', body: { type } });
   },
 
-  // Containers
   getContainers(all = true) {
     return this.request(`/api/containers?all=${all}`);
   },
@@ -90,7 +85,6 @@ const API = {
     return this.request(`/api/containers/${id}/exec`, { method: 'POST', body: { command, workdir } });
   },
 
-  // Pods
   getPods() {
     return this.request('/api/pods');
   },
@@ -113,7 +107,6 @@ const API = {
     return this.request(`/api/pods/${id}?force=${force}`, { method: 'DELETE' });
   },
 
-  // Images
   getImages() {
     return this.request('/api/images');
   },
@@ -127,7 +120,6 @@ const API = {
     return this.request(`/api/images/${id}?force=${force}`, { method: 'DELETE' });
   },
 
-  // Volumes
   getVolumes() {
     return this.request('/api/volumes');
   },
@@ -141,7 +133,6 @@ const API = {
     return this.request(`/api/volumes/${encodeURIComponent(name)}?force=${force}`, { method: 'DELETE' });
   },
 
-  // Networks
   getNetworks() {
     return this.request('/api/networks');
   },
@@ -155,7 +146,6 @@ const API = {
     return this.request(`/api/networks/${encodeURIComponent(name)}`, { method: 'DELETE' });
   },
 
-  // Events
   getEvents(since = '24h') {
     return this.request(`/api/events?since=${encodeURIComponent(since)}`);
   }
