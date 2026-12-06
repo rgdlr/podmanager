@@ -26,9 +26,9 @@ Thumbs.db
 *.swp
 *.swo
 
-# CLI pack artifacts
-apps/cli/src/
-apps/cli/public/
-apps/cli/README.md
-apps/cli/LICENSE
+# Podmanager package pack artifacts
+apps/podmanager/src/
+apps/podmanager/public/
+apps/podmanager/README.md
+apps/podmanager/LICENSE
 *.tgz

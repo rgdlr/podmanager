@@ -18,4 +18,4 @@ fs.cpSync(uiPublicDir, targetPublicDir, { recursive: true });
 fs.copyFileSync(path.join(rootDir, 'README.md'), path.join(cliDir, 'README.md'));
 fs.copyFileSync(path.join(rootDir, 'LICENSE'), path.join(cliDir, 'LICENSE'));
 
-console.log('📦 Prepared apps/cli with src/, public/, README.md, and LICENSE for packaging.');
+console.log('📦 Prepared apps/podmanager with src/, public/, README.md, and LICENSE for packaging.');

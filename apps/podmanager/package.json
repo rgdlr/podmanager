@@ -7,13 +7,13 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rgdlr/podmanager.git",
-    "directory": "apps/cli"
+    "directory": "apps/podmanager"
   },
   "bugs": {
     "url": "https://github.com/rgdlr/podmanager/issues"
   },
   "bin": {
-    "podmanager": "./bin/podmanager.js"
+    "podmanager": "bin/podmanager.js"
   },
   "files": [
     "bin/",
@@ -23,6 +23,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "prepublishOnly": "npm --prefix ../.. test",
     "prepack": "node scripts/prepare.js",
     "postpack": "node scripts/clean.js",
     "start": "node bin/podmanager.js"
