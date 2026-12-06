@@ -21,7 +21,7 @@ The lightweight, native, and modern web app for podman environments.
 Unlike traditional container dashboards designed around Docker daemons, **Podmanager embraces the Podman philosophy**:
 - Works natively with **rootless** containers without privileged root access.
 - Operates directly via the Podman CLI without requiring complex systemd user sockets or persistent background daemons.
-- Delivers a lightning-fast single-page interface with **zero frontend build overhead** and a footprint under **30 MB RAM**.
+- Delivers a lightning-fast single-page interface with a footprint under **30 MB RAM**.
 
 ## ⚡ Why Podmanager?
 
@@ -33,7 +33,6 @@ Unlike traditional container dashboards designed around Docker daemons, **Podman
 | **Resource Footprint**            | ⚡ **< 30 MB RAM**                  | 🐢 ~150–250 MB                   | 🐢 System service overhead |
 | **Real-Time SSE Streaming**       | ✅ Logs, Events & Pulls             | ⚠️ Polling / WebSocket           | ⚠️ Polling                 |
 | **In-Browser Container Exec**     | ✅ Instant CLI runner               | ✅ Available                     | ✅ Available               |
-| **Build & Setup Overhead**        | 🚀 **Zero build step (Vanilla JS)** | 📦 Heavy React bundle            | 📦 OS package dependency   |
 
 ## ✨ Key Features
 
