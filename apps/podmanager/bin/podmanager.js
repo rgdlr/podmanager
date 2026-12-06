@@ -7,18 +7,7 @@ const { spawn, execFileSync } = require('child_process');
 const express = require('express');
 const pkg = require('../package.json');
 
-const { values } = parseArgs({
-  options: {
-    port: { type: 'string', short: 'p' },
-    host: { type: 'string', short: 'H' },
-    open: { type: 'boolean', short: 'o', default: false },
-    version: { type: 'boolean', short: 'v', default: false },
-    help: { type: 'boolean', short: 'h', default: false },
-  },
-  strict: true,
-});
-
-if (values.help) {
+function printHelp() {
   console.log(`
 podmanager v${pkg.version} - ${pkg.description}
 
@@ -32,74 +21,114 @@ Options:
   -v, --version       Show version number
   -h, --help          Show this help message
 `);
-  process.exit(0);
 }
 
-if (values.version) {
-  console.log(pkg.version);
-  process.exit(0);
-}
+function parsePort(rawPort) {
+  if (rawPort === undefined) return undefined;
 
-let port;
-if (values.port !== undefined) {
-  port = Number(values.port);
+  const port = Number(rawPort);
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
-    console.error(`❌ Invalid port: ${values.port}`);
+    console.error(`❌ Invalid port: ${rawPort}`);
+    process.exit(1);
+  }
+  return port;
+}
+
+/**
+ * Resolve API and UI directories for both published npm tarballs and local monorepo runs.
+ */
+function resolveRuntimePaths() {
+  const packagedSrcDir = path.resolve(__dirname, '../src');
+  const isPackaged = fs.existsSync(path.join(packagedSrcDir, 'index.js'));
+
+  return {
+    srcDir: isPackaged ? packagedSrcDir : path.resolve(__dirname, '../../api/src'),
+    uiDir: isPackaged ? path.resolve(__dirname, '../public') : path.resolve(__dirname, '../../ui/public'),
+  };
+}
+
+function ensurePodmanAvailable() {
+  try {
+    execFileSync('podman', ['--version'], { stdio: 'ignore' });
+  } catch {
+    console.error('❌ Podman CLI not found in PATH. Please install Podman first: https://podman.io/docs/installation');
     process.exit(1);
   }
 }
 
-const packagedSrcDir = path.resolve(__dirname, '../src');
-const isPackaged = fs.existsSync(path.join(packagedSrcDir, 'index.js'));
-
-const srcDir = isPackaged
-  ? packagedSrcDir
-  : path.resolve(__dirname, '../../api/src');
-
-const uiDir = isPackaged
-  ? path.resolve(__dirname, '../public')
-  : path.resolve(__dirname, '../../ui/public');
-
+/**
+ * Open the given URL in the user's default browser without keeping the child attached.
+ */
 function openBrowser(url) {
-  const cmd =
+  const [command, args] =
     process.platform === 'darwin'
       ? ['open', [url]]
       : process.platform === 'win32'
         ? ['cmd', ['/c', 'start', '', url]]
         : ['xdg-open', [url]];
 
-  const child = spawn(cmd[0], cmd[1], { stdio: 'ignore', detached: true });
+  const child = spawn(command, args, { stdio: 'ignore', detached: true });
   child.on('error', () => {});
   child.unref();
 }
 
-try {
-  execFileSync('podman', ['--version'], { stdio: 'ignore' });
-} catch {
-  console.error('❌ Podman CLI not found in PATH. Please install Podman first: https://podman.io/docs/installation');
-  process.exit(1);
+/**
+ * Compose the static UI assets with the pure API application and SPA fallback.
+ */
+function createHostApp(srcDir, uiDir) {
+  const { createApp } = require(path.join(srcDir, 'app'));
+  const hostApp = express();
+
+  hostApp.use(express.static(uiDir));
+  hostApp.use(createApp());
+  hostApp.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      return res.sendFile(path.join(uiDir, 'index.html'));
+    }
+    next();
+  });
+
+  return hostApp;
 }
 
-const { createApp } = require(path.join(srcDir, 'app'));
-const { startServer } = require(path.join(srcDir, 'index'));
+function main() {
+  const { values } = parseArgs({
+    options: {
+      port: { type: 'string', short: 'p' },
+      host: { type: 'string', short: 'H' },
+      open: { type: 'boolean', short: 'o', default: false },
+      version: { type: 'boolean', short: 'v', default: false },
+      help: { type: 'boolean', short: 'h', default: false },
+    },
+    strict: true,
+  });
 
-const hostApp = express();
-hostApp.use(express.static(uiDir));
-hostApp.use(createApp());
-hostApp.use((req, res, next) => {
-  if (req.method === 'GET' && !req.path.startsWith('/api')) {
-    return res.sendFile(path.join(uiDir, 'index.html'));
+  if (values.help) {
+    printHelp();
+    process.exit(0);
   }
-  next();
-});
 
-startServer({
-  port,
-  host: values.host,
-  app: hostApp,
-  onReady: ({ url }) => {
-    if (values.open) {
-      openBrowser(url);
-    }
-  },
-});
+  if (values.version) {
+    console.log(pkg.version);
+    process.exit(0);
+  }
+
+  const port = parsePort(values.port);
+  ensurePodmanAvailable();
+
+  const { srcDir, uiDir } = resolveRuntimePaths();
+  const { startServer } = require(path.join(srcDir, 'index'));
+
+  startServer({
+    port,
+    host: values.host,
+    app: createHostApp(srcDir, uiDir),
+    onReady: ({ url }) => {
+      if (values.open) {
+        openBrowser(url);
+      }
+    },
+  });
+}
+
+main();

@@ -2,6 +2,10 @@ const express = require('express');
 const apiRoutes = require('./routes');
 const errorHandler = require('./middlewares/error.middleware');
 
+/**
+ * Create a pure API Express application (no static UI coupling).
+ * @returns {import('express').Express}
+ */
 function createApp() {
   const app = express();
 
