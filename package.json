@@ -1,5 +1,5 @@
 {
-  "name": "podmanager",
+  "name": "@podmanager/monorepo",
   "version": "1.0.0",
   "description": "The lightweight, native, and modern web based interface for Podman environments",
   "private": true,
@@ -7,8 +7,10 @@
     "apps/*"
   ],
   "scripts": {
-    "start": "npm run start --workspace=@podmanager/api",
+    "start": "npm run start --workspace=podmanager",
+    "start:api": "npm run start --workspace=@podmanager/api",
     "start:landing": "npm run start --workspace=@podmanager/landing",
+    "pack": "npm pack --workspace=podmanager",
     "test": "npm run test --workspace=@podmanager/api"
   },
   "keywords": [

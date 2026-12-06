@@ -1,11 +1,11 @@
 const express = require('express');
-const systemRoutes = require('./system.routes');
-const eventsRoutes = require('./events.routes');
-const containersRoutes = require('./containers.routes');
-const podsRoutes = require('./pods.routes');
-const imagesRoutes = require('./images.routes');
-const volumesRoutes = require('./volumes.routes');
-const networksRoutes = require('./networks.routes');
+const systemRoutes = require('./system.route');
+const eventsRoutes = require('./events.route');
+const containersRoutes = require('./containers.route');
+const podsRoutes = require('./pods.route');
+const imagesRoutes = require('./images.route');
+const volumesRoutes = require('./volumes.route');
+const networksRoutes = require('./networks.route');
 
 const router = express.Router();
 

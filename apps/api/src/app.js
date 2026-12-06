@@ -1,30 +1,23 @@
 const express = require('express');
-const path = require('path');
 const apiRoutes = require('./routes');
 const errorHandler = require('./middlewares/error.middleware');
 
-const app = express();
+function createApp() {
+  const app = express();
 
-const UI_PUBLIC_DIR = path.resolve(__dirname, '../../ui/public');
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+  // Mount modular API routes
+  app.use('/api', apiRoutes);
 
-// Serve static frontend assets
-app.use(express.static(UI_PUBLIC_DIR));
+  // Centralized error handling
+  app.use(errorHandler);
 
-// Mount modular API routes
-app.use('/api', apiRoutes);
+  return app;
+}
 
-// Fallback to index.html for SPA client-side routes
-app.use((req, res, next) => {
-  if (req.method === 'GET' && !req.path.startsWith('/api')) {
-    return res.sendFile(path.join(UI_PUBLIC_DIR, 'index.html'));
-  }
-  next();
-});
-
-// Centralized error handling
-app.use(errorHandler);
+const app = createApp();
+app.createApp = createApp;
 
 module.exports = app;

@@ -1,0 +1,44 @@
+{
+  "name": "podmanager",
+  "version": "1.0.0",
+  "description": "The lightweight, native, and modern web based interface for Podman environments",
+  "license": "MIT",
+  "homepage": "https://github.com/rgdlr/podmanager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgdlr/podmanager.git",
+    "directory": "apps/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/rgdlr/podmanager/issues"
+  },
+  "bin": {
+    "podmanager": "./bin/podmanager.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "node scripts/prepare.js",
+    "postpack": "node scripts/clean.js",
+    "start": "node bin/podmanager.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "podmanager",
+    "podman",
+    "web-ui",
+    "containers",
+    "pods",
+    "cli"
+  ]
+}

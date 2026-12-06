@@ -10,14 +10,7 @@ async function runTests() {
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
-    // 1. Test Static files
-    console.log('Checking GET / ...');
-    const indexRes = await fetch(`${baseUrl}/`);
-    assert.strictEqual(indexRes.status, 200);
-    const htmlText = await indexRes.text();
-    assert.ok(htmlText.includes('Podmanager'), 'Index HTML should contain title');
-
-    // 2. Test /api/system/info
+    // 1. Test /api/system/info
     console.log('Checking GET /api/system/info ...');
     const sysRes = await fetch(`${baseUrl}/api/system/info`);
     assert.strictEqual(sysRes.status, 200);

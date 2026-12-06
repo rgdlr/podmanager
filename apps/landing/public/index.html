@@ -626,7 +626,6 @@
       <ul class="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#quickstart">Quick Start</a></li>
-        <li><a href="https://github.com/rgdlr/podmanager/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a></li>
         <li><a href="https://github.com/rgdlr/podmanager/blob/main/apps/api/README.md" target="_blank" rel="noopener">API</a></li>
       </ul>
 
@@ -771,7 +770,7 @@
       <div class="section-eyebrow">Quick Start</div>
       <h2 class="section-title">Up and running in 30 seconds.</h2>
       <p class="section-subtitle">
-        Requires Node.js 24+ and Podman installed.
+        Requires Node.js 20+ and Podman installed.
       </p>
     </div>
 
@@ -782,27 +781,19 @@
         <div class="mac-dot max"></div>
       </div>
       <div class="terminal-body">
-        <div class="terminal-line comment"># 1. Clone the repository</div>
+        <div class="terminal-line comment"># 1. Launch Podmanager directly with npx</div>
         <div class="terminal-line">
           <span class="terminal-prompt">$</span>
-          <span>git clone https://github.com/rgdlr/podmanager.git</span>
-        </div>
-        <div class="terminal-line">
-          <span class="terminal-prompt">$</span>
-          <span>cd podmanager</span>
+          <span>npx podmanager --open</span>
         </div>
 
-        <div class="terminal-line comment"># 2. Install dependencies & start</div>
+        <div class="terminal-line comment"># Optional: custom port or localhost-only binding</div>
         <div class="terminal-line">
           <span class="terminal-prompt">$</span>
-          <span>npm install</span>
-        </div>
-        <div class="terminal-line">
-          <span class="terminal-prompt">$</span>
-          <span>npm start</span>
+          <span>npx podmanager --port 8080 --host 127.0.0.1</span>
         </div>
 
-        <div class="terminal-line comment"># 3. Open in your browser at http://localhost:3030</div>
+        <div class="terminal-line comment"># 2. Ready in your browser at http://localhost:3030</div>
       </div>
     </div>
   </section>
@@ -830,7 +821,6 @@
       <div class="footer-links-col">
         <h4>Technical Docs</h4>
         <ul>
-          <li><a href="https://github.com/rgdlr/podmanager/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture & Security</a></li>
           <li><a href="https://github.com/rgdlr/podmanager/blob/main/apps/api/README.md" target="_blank" rel="noopener">API Reference</a></li>
           <li><a href="https://github.com/rgdlr/podmanager/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing Guide</a></li>
         </ul>

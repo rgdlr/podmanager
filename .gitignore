@@ -25,3 +25,10 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# CLI pack artifacts
+apps/cli/src/
+apps/cli/public/
+apps/cli/README.md
+apps/cli/LICENSE
+*.tgz

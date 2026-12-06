@@ -7,8 +7,8 @@
 The lightweight, native, and modern web app for podman environments.
 
 [![Podman Compatible](https://img.shields.io/badge/Podman-Compatible%20v4+-892CA0?logo=podman&logoColor=white)](#-key-features)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24.0.0-339933?logo=node.js&logoColor=white)](#-quick-start)
-[![Monorepo](https://img.shields.io/badge/Architecture-Monorepo%20Workspaces-02569B)](docs/ARCHITECTURE.md)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?logo=node.js&logoColor=white)](#-quick-start)
+[![Monorepo](https://img.shields.io/badge/Architecture-Monorepo%20Workspaces-02569B)](CONTRIBUTING.md)
 [![Footprint](https://img.shields.io/badge/Footprint-%3C30MB%20RAM-00b894)](#-why-podmanager)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -46,33 +46,41 @@ Unlike traditional container dashboards designed around Docker daemons, **Podman
 ## 🚀 Quick Start
 
 ### Prerequisites
-- **Node.js** v24 or higher
+- **Node.js** v20 or higher
 - **Podman** installed and accessible in `$PATH` (rootless or rootful)
 
-### Installation & Launch
+### Run with `npx` (Recommended)
 
-1. **Clone the repository:**
+Launch Podmanager instantly without cloning the repository:
+
+```bash
+npx podmanager
+```
+
+Useful CLI options:
+```bash
+npx podmanager --open              # Open Podmanager automatically in your browser
+npx podmanager --port 8080         # Listen on a custom port (default: 3030)
+npx podmanager --host 127.0.0.1    # Bind to localhost only (default: 0.0.0.0)
+```
+
+### Run from Source (Development)
+
+1. **Clone the repository & install dependencies:**
    ```bash
    git clone https://github.com/rgdlr/podmanager.git
    cd podmanager
-   ```
-
-2. **Install dependencies:**
-   ```bash
    npm install
    ```
 
-3. **Start the application:**
+2. **Start the application:**
    ```bash
    npm start
    ```
 
-4. Open your browser at:
-   ```
-   http://localhost:3030
-   ```
+3. Open your browser at `http://localhost:3030`.
 
-### Configuration Options
+### Environment Variables
 
 | Variable | Default   | Description                                                      |
 | :------- | :-------- | :--------------------------------------------------------------- |
@@ -86,9 +94,8 @@ PORT=8080 HOST=127.0.0.1 npm start
 
 ## 📚 Documentation
 
-For deep technical details, development workflows, and API specifications, refer to our specialized guides:
+For development workflows and API specifications, refer to our guides:
 
-- 🏛️ **[Architecture & Security Guide](docs/ARCHITECTURE.md)**: Monorepo design, zero-build frontend, process execution security, and SSE streaming internals.
 - 🔌 **[REST & SSE API Reference](apps/api/README.md)**: Full endpoint definitions, payload schemas, query parameters, and SSE event formats.
 - 🤝 **[Contributing Guide](CONTRIBUTING.md)**: Local development setup, workspace commands, coding conventions, and pull request workflow.
 

@@ -60,7 +60,7 @@ npm run test --workspace=@podmanager/api
 
 Podmanager includes automated sanity and integration tests located under `apps/api/test/`:
 
-- **`apps/api/test/api.test.js`**: Verifies static asset delivery and all GET API endpoints.
+- **`apps/api/test/api.test.js`**: Verifies all GET API endpoints.
 - **`apps/api/test/lifecycle.test.js`**: Verifies dynamic operations (pod creation & deletion, volume creation & deletion).
 
 Always make sure all tests pass before submitting a pull request:
