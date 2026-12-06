@@ -37,10 +37,11 @@ Thank you for your interest in contributing to **Podmanager**! We welcome contri
 
 Podmanager uses **npm workspaces** to manage packages cleanly:
 
-- **`@podmanager/web`** (`apps/web`): Pure HTML5/CSS/Vanilla JavaScript single-page application.
+- **`@podmanager/ui`** (`apps/ui`): Pure HTML5/CSS/Vanilla JavaScript single-page application.
   - Zero build step or bundling required.
-  - Changes to `apps/web/public/` are served immediately on browser refresh.
-- **`@podmanager/server`** (`apps/server`): Express.js backend with modular routes and Podman CLI service.
+  - Changes to `apps/ui/public/` are served immediately on browser refresh.
+- **`@podmanager/api`** (`apps/api`): Express.js backend with modular routes and Podman CLI service.
+- **`@podmanager/landing`** (`apps/landing`): Product landing page.
 
 ### Useful Workspace Commands
 
@@ -51,16 +52,16 @@ npm start
 # Run the complete test suite from root
 npm test
 
-# Run tests directly in the server workspace
-npm run test --workspace=@podmanager/server
+# Run tests directly in the api workspace
+npm run test --workspace=@podmanager/api
 ```
 
 ## 🧪 Testing Guidelines
 
-Podmanager includes automated sanity and integration tests located under `apps/server/test/`:
+Podmanager includes automated sanity and integration tests located under `apps/api/test/`:
 
-- **`apps/server/test/api.test.js`**: Verifies static asset delivery and all GET API endpoints.
-- **`apps/server/test/lifecycle.test.js`**: Verifies dynamic operations (pod creation & deletion, volume creation & deletion).
+- **`apps/api/test/api.test.js`**: Verifies static asset delivery and all GET API endpoints.
+- **`apps/api/test/lifecycle.test.js`**: Verifies dynamic operations (pod creation & deletion, volume creation & deletion).
 
 Always make sure all tests pass before submitting a pull request:
 ```bash

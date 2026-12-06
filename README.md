@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/public/podmanager.webp" width="96" height="96" alt="Podmanager Logo" style="border-radius: 18px;" />
+  <img src="apps/ui/public/podmanager.webp" width="96" height="96" alt="Podmanager Logo" style="border-radius: 18px;" />
 </p>
 
 # Podmanager
@@ -89,7 +89,7 @@ PORT=8080 HOST=127.0.0.1 npm start
 For deep technical details, development workflows, and API specifications, refer to our specialized guides:
 
 - 🏛️ **[Architecture & Security Guide](docs/ARCHITECTURE.md)**: Monorepo design, zero-build frontend, process execution security, and SSE streaming internals.
-- 🔌 **[REST & SSE API Reference](docs/API.md)**: Full endpoint definitions, payload schemas, query parameters, and SSE event formats.
+- 🔌 **[REST & SSE API Reference](apps/api/README.md)**: Full endpoint definitions, payload schemas, query parameters, and SSE event formats.
 - 🤝 **[Contributing Guide](CONTRIBUTING.md)**: Local development setup, workspace commands, coding conventions, and pull request workflow.
 
 ## 📄 Community & License

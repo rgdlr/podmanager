@@ -1,6 +1,7 @@
 {
   "name": "@podmanager/landing",
   "version": "1.0.0",
+  "private": true,
   "description": "Podmanager product landing page",
   "license": "MIT",
   "scripts": {

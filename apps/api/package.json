@@ -1,6 +1,7 @@
 {
-  "name": "@podmanager/server",
+  "name": "@podmanager/api",
   "version": "1.0.0",
+  "private": true,
   "description": "Podmanager backend server and API",
   "main": "src/index.js",
   "license": "MIT",

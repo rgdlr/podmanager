@@ -1,15 +1,15 @@
 {
   "name": "podmanager",
   "version": "1.0.0",
-  "description": "The lightweight, native, and modern Web GUI for Podman environments",
+  "description": "The lightweight, native, and modern web based interface for Podman environments",
   "private": true,
   "workspaces": [
     "apps/*"
   ],
   "scripts": {
-    "start": "npm run start --workspace=@podmanager/server",
+    "start": "npm run start --workspace=@podmanager/api",
     "start:landing": "npm run start --workspace=@podmanager/landing",
-    "test": "npm run test --workspace=@podmanager/server"
+    "test": "npm run test --workspace=@podmanager/api"
   },
   "keywords": [
     "podmanager",
